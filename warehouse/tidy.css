@@ -98,3 +98,13 @@ html[data-theme=dark]{filter:invert(.92) hue-rotate(180deg);background:#fff}
 html[data-theme=dark] img,html[data-theme=dark] video,html[data-theme=dark] canvas,html[data-theme=dark] svg image,html[data-theme=dark] .qr,html[data-theme=dark] [data-keep-colors]{filter:invert(1) hue-rotate(180deg)}
 #theme-toggle{position:fixed;left:12px;bottom:12px;z-index:150;width:44px;height:44px;border-radius:50%;border:1px solid #dfe4ef;background:#fff;color:#132344;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(19,35,68,.18);padding:0}
 @media print{#theme-toggle{display:none}html[data-theme=dark]{filter:none}html[data-theme=dark] img,html[data-theme=dark] canvas{filter:none}}
+
+/* ---- Эрээний "өдрийн ажил" хэсгийг авсан (ажилтны хүсэлтээр); оронд нь системийн сэлгэгч ---- */
+.warehouse-main>.erenhot-workbench{display:none!important}
+#system-switch{order:2;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#system-switch a,#system-switch button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:10px 8px;border-radius:14px;border:1px solid #e0e6f0;background:#fff;color:#132344;font:700 16px/1.2 inherit;text-decoration:none;cursor:pointer;text-align:center}
+#system-switch small{font-weight:500;font-size:12px;color:#566580}
+#system-switch .on{background:#132344;color:#fff;border-color:#132344}#system-switch .on small{color:#c9d3e6}
+#system-switch .gyals{border-color:#1368ce;color:#1368ce}
+#system-switch [disabled]{opacity:.55;cursor:default}
+@media(max-width:760px){#theme-toggle{bottom:96px}}

@@ -14,3 +14,12 @@ document.addEventListener('error',e=>{const i=e.target;if(i.classList&&i.classLi
   b.addEventListener('click',e=>{e.stopPropagation();if(root.dataset.theme==='dark'){delete root.dataset.theme;localStorage.setItem('gs-wh-theme','light')}else{root.dataset.theme='dark';localStorage.setItem('gs-wh-theme','dark')}paint()});
   paint();document.body.append(b);
 })();
+// Системийн сэлгэгч: GOStore (энэ дэлгэц) · Шуурхай (удахгүй) · Гялс карго (тусдаа систем).
+(function(){
+  const main=document.querySelector('.warehouse-main');if(!main||document.getElementById('system-switch'))return;
+  let ready=false;const zh=()=>document.documentElement.lang.startsWith('zh'),nav=document.createElement('nav');nav.id='system-switch';
+  const paint=()=>{nav.innerHTML='<button type="button" class="on">GOStore<small>'+(zh()?'订单货物':'Захиалгын ачаа')+'</small></button>'+
+    '<button type="button" disabled>'+(zh()?'加急':'Шуурхай')+'<small>'+(zh()?'即将开通':'Удахгүй')+'</small></button>'+
+    (ready?'<a class="gyals" href="gyals.html">Гялс карго<small>'+(zh()?'代收转运':'Тусдаа карго')+'</small></a>':'<button type="button" disabled>Гялс карго<small>'+(zh()?'即将开通':'Удахгүй')+'</small></button>')};
+  paint();main.prepend(nav);fetch('gyals.html',{method:'HEAD'}).then(r=>{ready=r.ok;paint()}).catch(()=>{});new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
