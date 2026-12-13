@@ -1,0 +1,100 @@
+/* Цэгцэлсэн байрлал: одоогийн дэлгэцийн бүх хэсэг хэвээр, зөвхөн дараалал ба зай өөрчлөгдсөн.
+   1) код уншуулах (үргэлж дээр)  2) өдрийн ажлын алхам  3) барааны тойм  4) тоо  5) жагсаалт  6) мэдэгдэл */
+.warehouse-main{display:flex;flex-direction:column;gap:14px}
+.warehouse-main>*{margin-top:0!important;margin-bottom:0!important}
+.warehouse-main>.workspace-offline{order:0}
+.warehouse-main>.scan-panel{order:1;position:sticky;top:0;z-index:20;box-shadow:0 6px 18px rgba(11,37,69,.10)}
+.warehouse-main>.erenhot-workbench,.warehouse-main>.ub-workbench{order:2}
+.warehouse-main>.warehouse-overview{order:3}
+.warehouse-main>.stats{order:4}
+.warehouse-main>.warehouse-tabs{order:5}
+.warehouse-main>.status-tabs{order:6}
+.warehouse-main>.orders-panel,.warehouse-main>.panel{order:7}
+.warehouse-main>.welcome{order:8}
+.warehouse-main>.warehouse-notifications{order:9}
+.warehouse-main>[hidden]{display:none!important}
+/* Толгойг намсгаж, ажлын хэсэгт зай гаргана */
+.warehouse-header{padding-top:10px!important;padding-bottom:10px!important}
+.warehouse-main>.welcome{opacity:.85}
+.warehouse-main>.welcome h1,.warehouse-main>.welcome h2{font-size:18px!important;margin:0!important}
+/* Захиалгын мөрийг нягт болгоно: нэг дэлгэцэд 2–3 биш 6–7 захиалга багтана */
+.order-card{padding:10px 16px!important;align-items:center}
+.order-card>div:not(.order-actions){display:grid;grid-template-columns:minmax(120px,170px) minmax(90px,150px) 1fr;column-gap:14px;row-gap:2px;align-items:baseline}
+.order-card>div:not(.order-actions)>*{margin:0!important}
+.order-card>div:not(.order-actions)>.order-code{grid-column:1;text-align:left;font-size:16px!important;padding:0!important}
+.order-card>div:not(.order-actions)>h3{grid-column:2;font-size:15px!important}
+.order-card>div:not(.order-actions)>p:nth-of-type(2){grid-column:3;font-weight:600}
+.order-card>div:not(.order-actions)>p:first-of-type{grid-column:1;font-size:12px}
+.order-card>div:not(.order-actions)>.tracking-list-location{grid-column:2;font-size:12px}
+.order-card>div:not(.order-actions)>small:not([class]){grid-column:3;font-size:12px}
+.order-card .order-actions{display:flex!important;flex-direction:row!important;align-items:center;gap:10px}
+.order-card .order-actions button{padding:8px 12px!important;white-space:nowrap}
+@media(max-width:700px){.order-card>div:not(.order-actions){grid-template-columns:1fr 1fr}.order-card>div:not(.order-actions)>*{grid-column:auto!important}.order-card .order-actions{flex-direction:column!important;align-items:flex-end}}
+@media(min-width:701px){
+.order-card>div:not(.order-actions)>.order-code,.order-card>div:not(.order-actions)>h3,.order-card>div:not(.order-actions)>p:nth-of-type(2){grid-row:1}
+.order-card>div:not(.order-actions)>p:first-of-type,.order-card>div:not(.order-actions)>.tracking-list-location,.order-card>div:not(.order-actions)>small:not([class]){grid-row:2}
+.order-card>div:not(.order-actions)>.tracking-list-location{grid-column:2/4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.order-card>div:not(.order-actions)>small:not([class]){grid-column:3;justify-self:end}
+.order-card>div:not(.order-actions)>p:first-of-type{white-space:nowrap}
+}
+
+/* ---- Дэлгэрэнгүй цонх: эхлээд бараа ба хийх үйлдэл, дараа нь лавлах мэдээлэл ---- */
+#editor-body{display:flex;flex-direction:column;gap:12px}
+#editor-body>*{order:5;margin-top:0!important;margin-bottom:0!important}
+#editor-body>.tag{order:1;align-self:flex-start}
+#editor-body>.details{order:1}
+#editor-body>h3:first-of-type{order:2;font-size:17px!important}
+#editor-body>.warehouse-items{order:2}
+#editor-body>.parcel-check{order:3}
+#editor-body>form{order:4}
+#editor-body>.note{order:4}
+#editor-body>.logistics-section{order:6}
+#editor-body>.shipment-split-panel{order:7}
+#editor-body>.inbound-info,#editor-body>.receipt-info{order:8}
+#editor-body>.order-tracking{order:9}
+#editor-body>h3:last-of-type:not(:first-of-type){order:10;font-size:15px!important}
+#editor-body>.warehouse-history{order:10}
+#editor-body>[hidden]{display:none!important}
+/* Барааны жагсаалт ба явцын хэсгийг нягтруулна */
+#editor-body>.warehouse-items>li{padding:10px 12px!important}
+#editor-body>.order-tracking{padding:12px 14px!important}
+#editor-body>.order-tracking .tracking-next,#editor-body>.order-tracking .tracking-note{display:none}
+#editor-body>.order-tracking .tracking-location{font-size:16px!important;margin:2px 0!important}
+/* Хүлээн авах маягт: талбаруудыг хоёр баганад, тайлбар бичвэрийг нуусан */
+#editor-body>form.receive-form{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-items:end}
+#editor-body>form.receive-form>*{margin:0!important}
+#editor-body>form.receive-form>h3,#editor-body>form.receive-form>.form-grid,#editor-body>form.receive-form>output,#editor-body>form.receive-form>.check,#editor-body>form.receive-form>.error,#editor-body>form.receive-form>button,#editor-body>form.receive-form>img,#editor-body>form.receive-form>div{grid-column:1/-1}
+#editor-body>form.receive-form>p.muted{display:none}
+@media(max-width:560px){#editor-body>form.receive-form{grid-template-columns:1fr}}
+
+/* ---- Захиалгын мөр бүрт барааны зураг ---- */
+.order-card.has-thumb{grid-template-columns:56px minmax(0,1fr) auto!important;column-gap:14px}
+.order-thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid #dfe4ef;background:#eef1f7;display:block}
+img.order-thumb{cursor:zoom-in}
+.order-card.has-thumb>.order-thumb{align-self:center}
+.order-thumb-empty{background:#eef1f7 linear-gradient(135deg,transparent 46%,#d5dbe8 46%,#d5dbe8 54%,transparent 54%)}
+#thumb-zoom{position:fixed;inset:0;z-index:200;background:rgba(11,37,69,.72);display:grid;place-items:center;cursor:zoom-out}
+#thumb-zoom img{max-width:92vw;max-height:88vh;border-radius:14px;background:#fff}
+@media(max-width:700px){.order-card.has-thumb{grid-template-columns:48px minmax(0,1fr)!important}.order-thumb{width:48px;height:48px}.order-card.has-thumb .order-actions{grid-column:1/-1}}
+
+/* ---- Төлөвийн өнгө: нэг харахад аль шатанд байгааг ялгана ---- */
+.order-card .tag{font-weight:700}
+.tag.st-confirmed,.tag.st-shipping{background:#eef1f7!important;color:#4b5873!important}
+.tag.st-erenhot,.tag.st-ready_pickup{background:#dcf3e6!important;color:#0f7a4a!important}
+.tag.st-erenhot_ready,.tag.st-ready_delivery,.tag.st-out_for_delivery{background:#e1edfc!important;color:#1257b0!important}
+.tag.st-erenhot_dispatched,.tag.st-zamyn_uud{background:#fff1cc!important;color:#8a5a00!important}
+.tag.st-ulaanbaatar_unsorted,.tag.st-ulaanbaatar{background:#ffe6d5!important;color:#a8480a!important}
+.tag.st-completed{background:#eef1f7!important;color:#0f7a4a!important}
+.tag.st-cancelled,.tag.st-unpaid{background:#fde3e3!important;color:#c62828!important}
+.phone-tail{font-weight:600;font-size:13px;color:#1257b0;white-space:nowrap;margin-left:4px}
+/* Мөрийн нэмэлт мэдээлэл (багцын код, трак, илгээмжийн явц, анхааруулга) гурав дахь эгнээнд, жижгээр */
+@media(min-width:701px){
+.order-card>div:not(.order-actions)>.batch-link,.order-card>div:not(.order-actions)>small[class],.order-card>div:not(.order-actions)>span,.order-card>div:not(.order-actions)>div{grid-column:1/-1;justify-self:start}
+}
+.order-card>div:not(.order-actions)>.batch-link{padding:3px 10px!important;font-size:12px!important;border-radius:8px!important;width:auto!important}
+
+/* ---- Шөнийн горим: бүх өнгийг эргүүлж, зураг/QR-ийг буцааж хэвийн болгоно ---- */
+html[data-theme=dark]{filter:invert(.92) hue-rotate(180deg);background:#fff}
+html[data-theme=dark] img,html[data-theme=dark] video,html[data-theme=dark] canvas,html[data-theme=dark] svg image,html[data-theme=dark] .qr,html[data-theme=dark] [data-keep-colors]{filter:invert(1) hue-rotate(180deg)}
+#theme-toggle{position:fixed;left:12px;bottom:12px;z-index:150;width:44px;height:44px;border-radius:50%;border:1px solid #dfe4ef;background:#fff;color:#132344;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(19,35,68,.18);padding:0}
+@media print{#theme-toggle{display:none}html[data-theme=dark]{filter:none}html[data-theme=dark] img,html[data-theme=dark] canvas{filter:none}}

@@ -1,0 +1,11 @@
+<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>GOStore агуулах · демо</title>
+<style>body{font:18px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:#f4f6fa;color:#132344;display:grid;place-items:center;min-height:100vh;margin:0}
+main{background:#fff;border:1px solid #dfe4ef;border-radius:14px;padding:24px;width:min(440px,92vw);display:grid;gap:12px}h1{font-size:22px;margin:0}p{margin:0;color:#566580;font-size:15px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:18px;background:#132344;color:#fff;cursor:pointer}</style></head><body>
+<main><h1>GOStore агуулах · демо<br>仓库页面 · 演示</h1>
+<p>Шинэ загварыг үзэх жишээ хувилбар. Өгөгдөл хуурамч, юу ч хадгалагдахгүй.<br>新版页面预览。数据为示例，不会保存任何内容。</p>
+<button data-role="erenhot">二连仓库 · Эрээний агуулах</button>
+<button data-role="ulaanbaatar">Улаанбаатарын агуулах · 乌兰巴托仓库</button>
+<p>Зүүн доод булан: 🌙 шөнийн горим · 左下角：🌙 夜间模式</p></main>
+<script>document.querySelectorAll('button').forEach(b=>b.onclick=()=>{sessionStorage.setItem('demo-role',b.dataset.role);location.href='warehouse/index.html'})</script>
+</body></html>
